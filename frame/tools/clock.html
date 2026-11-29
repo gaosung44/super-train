@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width">
+        <link rel="icon" href="../image/super_train.png" type="image/png">
+        <link rel="stylesheet" href="../style.css">
+        <link rel="stylesheet" href="clock.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Silkscreen&display=swap" rel="stylesheet">
+        <title>時間</title>
+    </head>
+    <body>
+        <header>
+            <h1>Takamatsu</h1>
+            <button id="home">戻る</button>
+        </header>
+        <h1>日本の現在時刻</h1>
+        <div id="clock" class="border">
+            <div id="time"></div>
+            <div id="milli"></div>
+        </div>
+        <input type="checkbox" id="dot" checked>
+        <label for="dot">ドット文字</label>
+        <script src="footer.js"></script>
+        <script>
+            const clock = document.getElementById("time");
+            const milli = document.getElementById("milli");
+            function formatDate() {
+                const date = new Date();
+                const year  = date.getFullYear();
+                const month = String(date.getMonth() + 1).padStart(2, '0');
+                const day   = String(date.getDate()).padStart(2, '0');
+                const hours = String(date.getHours()).padStart(2, '0');
+                const mins  = String(date.getMinutes()).padStart(2, '0');
+                const secs  = String(date.getSeconds()).padStart(2, '0');
+                const ms    = String(date.getMilliseconds()).padStart(3, '0');
+                return `${year}/${month}/${day} ${hours}:${mins}:${secs}`;
+            }
+            function milliSeconds(){
+                const date = new Date();
+                const ms   = String(date.getMilliseconds()).padStart(3, '0');
+                return `:${ms}`;
+            }
+            function loop(){
+                clock.textContent = formatDate();
+                milli.textContent = milliSeconds();
+                requestAnimationFrame(loop);
+            }
+            document.getElementById("dot").addEventListener("change",e=>{
+                if (e.target.checked){
+                    clock.style.fontFamily = "'Silkscreen',sans-serif";
+                    milli.style.fontFamily = "'Silkscreen',sans-serif";
+                } else {
+                    clock.style.fontFamily = "sans-serif";
+                    milli.style.fontFamily = "sans-serif";
+                }
+            });
+            window.addEventListener("load",()=>{
+                loop();
+            });
+        </script>
+    </body>
+</html>
