@@ -1,0 +1,13 @@
+#clock{
+    display: block;
+    width: 80vw;
+    margin: 10px auto;
+    font-size: 10vw;
+    padding: 20px;
+    font-family: "Silkscreen", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+}
+p{
+    margin: 0;
+}
